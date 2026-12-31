@@ -78,3 +78,9 @@ export function moreLabel(cloud: Cloud, listed: readonly string[]): string {
 export function servicesHref(cloud: Cloud): string {
   return `${CLOUD_PAGES[cloud]}#services`;
 }
+
+/** A service's page in the emulator's docs on this site, from its `docs` entry ('iam#oauth-token-exchange'). */
+export function serviceDocsHref(cloud: Cloud, docs: string): string {
+  const [page, section] = docs.split('#');
+  return `/${CLOUD_PACKAGES[cloud]}/services/${page}/${section ? `#${section}` : ''}`;
+}

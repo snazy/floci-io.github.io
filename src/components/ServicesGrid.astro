@@ -2,12 +2,13 @@
 /**
  * Service grid shared by the four cloud pages: chips grouped by category (from
  * cloud-services.ts), a neutral glyph per category, Docker marks, and the release each
- * service first shipped in.
+ * service first shipped in. A chip links the service's page in Floci's docs and, in its
+ * corner, the vendor's documentation; without a Floci page, the whole chip links the vendor's.
  * Replaces four copies of the same markup and CSS that had drifted apart.
  */
 import ServiceIcon from './ServiceIcon.astro';
 import { groupByCategory, type CloudService } from '../data/cloud-services';
-import { CLOUD_PACKAGES } from '../data/services';
+import { CLOUD_PACKAGES, serviceDocsHref } from '../data/services';
 
 interface Props {
   /** Page cloud key, used for the icon hue. */
@@ -24,6 +25,7 @@ const hasUnreleased = services.some((s) => s.since === 'main');
 // Every emulator publishes a nightly image built from main: floci/<package>:nightly.
 const nightlyImage = `floci/${CLOUD_PACKAGES[cloud]}:nightly`;
 const sinceLabel = (v: string) => (v === 'main' ? 'main · future version' : `since ${v}`);
+const vendor = { aws: 'AWS', azure: 'Microsoft', gcp: 'Google', oci: 'Oracle' }[cloud];
 // Grouped grids are <details> so phones can collapse them; flat grids are a plain block.
 const Group = grouped ? 'details' : 'div';
 const hue = { aws: 'cloud-aws', azure: 'cloud-az', gcp: 'cloud-gcp', oci: 'cloud-oci' }[cloud];
@@ -35,22 +37,29 @@ const DOCKER_PATH = 'M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z';
     <Group class="svc-group" open={grouped || undefined} data-svc-group={grouped ? '' : undefined}>
       {grouped && <summary class="svc-group-title"><h3>{g.label}</h3> <span>{g.services.length}</span></summary>}
       <div class="svc-grid">
-        {g.services.map((s) => (
-          <a
-            class="svc-item"
-            href={s.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={`${s.name} (${sinceLabel(s.since)}): official documentation`}
-          >
-            <ServiceIcon category={s.category} class="svc-icon" />
-            <span class="svc-name">{s.name}</span>
-            <span class="svc-proto">{s.proto}{s.docker && (
-              <><svg class:list={['svc-docker', s.docker]} viewBox="0 0 24 24" aria-hidden="true"><path d={DOCKER_PATH} /></svg><span class="sr-only"> Runs a Docker container</span></>
-            )}</span>
-            <span class:list={['svc-since', { next: s.since === 'main' }]}>{sinceLabel(s.since)}</span>
-          </a>
-        ))}
+        {g.services.map((s) => {
+          const docs = s.docs && serviceDocsHref(cloud, s.docs);
+          return (
+            <div class="svc-item">
+              <ServiceIcon category={s.category} class="svc-icon" />
+              {docs ? (
+                <a class="svc-name svc-link" href={docs} title={`${s.name} (${sinceLabel(s.since)}): ${CLOUD_PACKAGES[cloud]} documentation`}>{s.name}</a>
+              ) : (
+                <a class="svc-name svc-link" href={s.url} target="_blank" rel="noopener noreferrer" title={`${s.name} (${sinceLabel(s.since)}): ${vendor} documentation`}>{s.name}</a>
+              )}
+              <span class="svc-proto">{s.proto}{s.docker && (
+                <><svg class:list={['svc-docker', s.docker]} viewBox="0 0 24 24" aria-hidden="true"><path d={DOCKER_PATH} /></svg><span class="sr-only"> Runs a Docker container</span></>
+              )}</span>
+              <span class:list={['svc-since', { next: s.since === 'main' }]}>{sinceLabel(s.since)}</span>
+              {docs && (
+                <a class="svc-vendor" href={s.url} target="_blank" rel="noopener noreferrer" title={`${s.name}: ${vendor} documentation`}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 3.5 12.5" /></svg>
+                  <span class="sr-only">{s.name}: {vendor} documentation</span>
+                </a>
+              )}
+            </div>
+          );
+        })}
       </div>
     </Group>
   ))}
@@ -89,12 +98,25 @@ const DOCKER_PATH = 'M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z';
   /* Each chip draws its own 1px edge, so a short last row leaves empty space, not filled cells. */
   .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1px; padding: 1px; }
   .svc-item {
+    position: relative;
     display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: 10px; row-gap: 3px;
-    padding: 16px 18px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); color: var(--text); text-decoration: none;
+    padding: 16px 18px; background: var(--bg); box-shadow: 0 0 0 1px var(--border); color: var(--text);
     transition: background-color 0.15s;
   }
   .svc-item:hover { background: var(--bg3); }
-  .svc-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  /* The name's link covers the whole chip; the vendor link sits above it in the corner. */
+  .svc-link { color: inherit; text-decoration: none; }
+  .svc-link::after { content: ''; position: absolute; inset: 0; }
+  .svc-link:focus-visible { outline: none; }
+  .svc-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .svc-item:has(.svc-vendor) .svc-name { padding-right: 20px; }
+  .svc-vendor {
+    position: absolute; top: 4px; right: 4px; z-index: 1;
+    display: grid; place-items: center; width: 44px; height: 44px; color: var(--text-dim);
+  }
+  .svc-vendor svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .svc-vendor:hover { color: var(--text); }
+  .svc-vendor:focus-visible { outline: 2px solid var(--accent); outline-offset: -6px; }
   .svc-item :global(.svc-icon) { width: 16px; height: 16px; color: var(--chip); grid-column: 1; grid-row: 1; }
   .svc-name { grid-column: 2; grid-row: 1; font-size: 14px; font-weight: 500; }
   .svc-proto {
@@ -129,6 +151,8 @@ const DOCKER_PATH = 'M12 2.4 20.3 7.2v9.6L12 21.6 3.7 16.8V7.2Z';
     .svc-group[data-svc-group][open] { padding-bottom: 16px; }
     .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .svc-item { padding: 12px; }
+    .svc-vendor { top: 0; right: 0; }
+    .svc-item:has(.svc-vendor) .svc-name { padding-right: 24px; }
     .svc-legend { justify-content: flex-start; }
   }
 </style>

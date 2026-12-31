@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "add:video": "node scripts/add-chronicle-video.mjs",
+    "check:links": "node scripts/check-service-links.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

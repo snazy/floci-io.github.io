@@ -40,6 +40,12 @@ export interface CloudService {
   docker?: 'default';
   /** First emulator release that shipped it ("2.3.0"), or 'main' if not released yet. */
   since: string;
+  /**
+   * Its page in the emulator's docs on this site, relative to their `services/` folder:
+   * 'bigtable' on the GCP grid is /floci-gcp/services/bigtable/, and 'iam#oauth-token-exchange'
+   * a section of /floci-gcp/services/iam/. Omitted when the docs have no page for it.
+   */
+  docs?: string;
 }
 
 export const AWS_SERVICES: CloudService[] = [
@@ -225,40 +231,40 @@ export const AZURE_SERVICES: CloudService[] = [
 ];
 
 export const GCP_SERVICES: CloudService[] = [
-  { name: 'Cloud Storage', proto: 'REST JSON / XML', category: 'storage', url: 'https://cloud.google.com/storage/docs', since: '0.1.0' },
-  { name: 'Pub/Sub', proto: 'gRPC', category: 'messaging', url: 'https://cloud.google.com/pubsub/docs', since: '0.1.0' },
-  { name: 'Firestore', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/firestore/docs', since: '0.1.0' },
-  { name: 'Datastore', proto: 'HTTP/protobuf', category: 'database', url: 'https://cloud.google.com/datastore/docs', since: '0.1.0' },
-  { name: 'Secret Manager', proto: 'gRPC', category: 'security', url: 'https://cloud.google.com/secret-manager/docs', since: '0.1.0' },
-  { name: 'IAM', proto: 'REST JSON', category: 'identity', url: 'https://cloud.google.com/iam/docs', since: '0.1.0' },
-  { name: 'IAM Credentials', proto: 'REST JSON', category: 'identity', url: 'https://cloud.google.com/iam/docs/reference/credentials/rest', since: '0.6.0' },
-  { name: 'OAuth 2.0 Token', proto: 'REST · JWT bearer', category: 'identity', url: 'https://developers.google.com/identity/protocols/oauth2/service-account', since: '0.6.0' },
-  { name: 'STS', proto: 'REST · token exchange', category: 'identity', url: 'https://cloud.google.com/iam/docs/reference/sts/rest', since: '0.7.0' },
-  { name: 'Managed Kafka', proto: 'REST JSON · Redpanda', category: 'messaging', docker: 'default', url: 'https://cloud.google.com/managed-service-for-apache-kafka/docs', since: '0.1.0' },
-  { name: 'Cloud Tasks', proto: 'gRPC · v2', category: 'messaging', url: 'https://cloud.google.com/tasks/docs', since: '0.2.0' },
-  { name: 'Cloud Run', proto: 'REST JSON', category: 'compute', docker: 'default', url: 'https://cloud.google.com/run/docs', since: '0.3.0' },
-  { name: 'Cloud SQL', proto: 'REST JSON · Postgres / MySQL', category: 'database', docker: 'default', url: 'https://cloud.google.com/sql/docs', since: '0.3.0' },
-  { name: 'Cloud Functions', proto: 'REST JSON', category: 'compute', url: 'https://cloud.google.com/functions/docs', since: '0.3.0' },
-  { name: 'Cloud KMS', proto: 'gRPC · REST JSON', category: 'security', url: 'https://cloud.google.com/kms/docs', since: '0.3.0' },
-  { name: 'Cloud Logging', proto: 'gRPC · REST JSON', category: 'observability', url: 'https://cloud.google.com/logging/docs', since: '0.3.0' },
-  { name: 'Cloud Monitoring', proto: 'gRPC · REST JSON', category: 'observability', url: 'https://cloud.google.com/monitoring/docs', since: '0.3.0' },
-  { name: 'Cloud Scheduler', proto: 'gRPC · REST JSON', category: 'messaging', url: 'https://cloud.google.com/scheduler/docs', since: '0.3.0' },
-  { name: 'GKE', proto: 'REST JSON · k3s', category: 'containers', docker: 'default', url: 'https://cloud.google.com/kubernetes-engine/docs', since: '0.4.0' },
-  { name: 'BigQuery', proto: 'REST JSON', category: 'analytics', url: 'https://cloud.google.com/bigquery/docs', since: '0.5.0' },
-  { name: 'Eventarc', proto: 'gRPC · REST JSON', category: 'messaging', url: 'https://cloud.google.com/eventarc/docs', since: '0.5.0' },
-  { name: 'Firebase Auth', proto: 'REST JSON', category: 'identity', url: 'https://firebase.google.com/docs/auth', since: '0.5.0' },
-  { name: 'Resource Manager', proto: 'REST JSON', category: 'devtools', url: 'https://cloud.google.com/resource-manager/docs', since: '0.5.0' },
-  { name: 'Service Usage', proto: 'REST JSON · LRO', category: 'devtools', url: 'https://cloud.google.com/service-usage/docs', since: '0.5.0' },
+  { name: 'Cloud Storage', proto: 'REST JSON / XML', category: 'storage', url: 'https://cloud.google.com/storage/docs', since: '0.1.0', docs: 'gcs' },
+  { name: 'Pub/Sub', proto: 'gRPC', category: 'messaging', url: 'https://cloud.google.com/pubsub/docs', since: '0.1.0', docs: 'pubsub' },
+  { name: 'Firestore', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/firestore/docs', since: '0.1.0', docs: 'firestore' },
+  { name: 'Datastore', proto: 'HTTP/protobuf', category: 'database', url: 'https://cloud.google.com/datastore/docs', since: '0.1.0', docs: 'datastore' },
+  { name: 'Secret Manager', proto: 'gRPC', category: 'security', url: 'https://cloud.google.com/secret-manager/docs', since: '0.1.0', docs: 'secret-manager' },
+  { name: 'IAM', proto: 'REST JSON', category: 'identity', url: 'https://cloud.google.com/iam/docs', since: '0.1.0', docs: 'iam' },
+  { name: 'IAM Credentials', proto: 'REST JSON', category: 'identity', url: 'https://cloud.google.com/iam/docs/reference/credentials/rest', since: '0.6.0', docs: 'iam-credentials' },
+  { name: 'OAuth 2.0 Token', proto: 'REST · JWT bearer', category: 'identity', url: 'https://developers.google.com/identity/protocols/oauth2/service-account', since: '0.6.0', docs: 'iam#oauth-token-exchange' },
+  { name: 'STS', proto: 'REST · token exchange', category: 'identity', url: 'https://cloud.google.com/iam/docs/reference/sts/rest', since: '0.7.0', docs: 'sts' },
+  { name: 'Managed Kafka', proto: 'REST JSON · Redpanda', category: 'messaging', docker: 'default', url: 'https://cloud.google.com/managed-service-for-apache-kafka/docs', since: '0.1.0', docs: 'managed-kafka' },
+  { name: 'Cloud Tasks', proto: 'gRPC · v2', category: 'messaging', url: 'https://cloud.google.com/tasks/docs', since: '0.2.0', docs: 'cloud-tasks' },
+  { name: 'Cloud Run', proto: 'REST JSON', category: 'compute', docker: 'default', url: 'https://cloud.google.com/run/docs', since: '0.3.0', docs: 'cloud-run' },
+  { name: 'Cloud SQL', proto: 'REST JSON · Postgres / MySQL', category: 'database', docker: 'default', url: 'https://cloud.google.com/sql/docs', since: '0.3.0', docs: 'cloud-sql-postgres' },
+  { name: 'Cloud Functions', proto: 'REST JSON', category: 'compute', url: 'https://cloud.google.com/functions/docs', since: '0.3.0', docs: 'cloud-functions' },
+  { name: 'Cloud KMS', proto: 'gRPC · REST JSON', category: 'security', url: 'https://cloud.google.com/kms/docs', since: '0.3.0', docs: 'kms' },
+  { name: 'Cloud Logging', proto: 'gRPC · REST JSON', category: 'observability', url: 'https://cloud.google.com/logging/docs', since: '0.3.0', docs: 'logging' },
+  { name: 'Cloud Monitoring', proto: 'gRPC · REST JSON', category: 'observability', url: 'https://cloud.google.com/monitoring/docs', since: '0.3.0', docs: 'cloud-monitoring' },
+  { name: 'Cloud Scheduler', proto: 'gRPC · REST JSON', category: 'messaging', url: 'https://cloud.google.com/scheduler/docs', since: '0.3.0', docs: 'scheduler' },
+  { name: 'GKE', proto: 'REST JSON · k3s', category: 'containers', docker: 'default', url: 'https://cloud.google.com/kubernetes-engine/docs', since: '0.4.0', docs: 'gke' },
+  { name: 'BigQuery', proto: 'REST JSON', category: 'analytics', url: 'https://cloud.google.com/bigquery/docs', since: '0.5.0', docs: 'bigquery' },
+  { name: 'Eventarc', proto: 'gRPC · REST JSON', category: 'messaging', url: 'https://cloud.google.com/eventarc/docs', since: '0.5.0', docs: 'eventarc' },
+  { name: 'Firebase Auth', proto: 'REST JSON', category: 'identity', url: 'https://firebase.google.com/docs/auth', since: '0.5.0', docs: 'firebase-auth' },
+  { name: 'Resource Manager', proto: 'REST JSON', category: 'devtools', url: 'https://cloud.google.com/resource-manager/docs', since: '0.5.0', docs: 'resource-manager' },
+  { name: 'Service Usage', proto: 'REST JSON · LRO', category: 'devtools', url: 'https://cloud.google.com/service-usage/docs', since: '0.5.0', docs: 'service-usage' },
   { name: 'Operations', proto: 'gRPC · REST JSON · LRO', category: 'devtools', url: 'https://google.aip.dev/151', since: '0.3.0' },
-  { name: 'Locations', proto: 'gRPC · REST JSON', category: 'devtools', url: 'https://cloud.google.com/docs/geography-and-regions', since: '0.11.0' },
-  { name: 'Compute Engine', proto: 'REST JSON · LRO', category: 'compute', url: 'https://cloud.google.com/compute/docs', since: '0.10.0' },
-  { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0' },
-  { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0' },
-  { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: '0.15.0' },
-  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: '0.17.0' },
-  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: '0.17.0' },
-  { name: 'Artifact Registry', proto: 'REST JSON · Docker registry', category: 'containers', docker: 'default', url: 'https://cloud.google.com/artifact-registry/docs', since: '0.17.0' },
-  { name: 'Service Networking', proto: 'REST JSON · LRO', category: 'networking', url: 'https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started', since: '0.17.0' },
+  { name: 'Locations', proto: 'gRPC · REST JSON', category: 'devtools', url: 'https://cloud.google.com/docs/geography-and-regions', since: '0.11.0', docs: 'locations' },
+  { name: 'Compute Engine', proto: 'REST JSON · LRO', category: 'compute', url: 'https://cloud.google.com/compute/docs', since: '0.10.0', docs: 'compute' },
+  { name: 'Cloud Billing', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs', since: '0.12.0', docs: 'cloud-billing' },
+  { name: 'Billing Budgets', proto: 'REST JSON', category: 'billing', url: 'https://cloud.google.com/billing/docs/how-to/budgets', since: '0.14.0', docs: 'billing-budgets' },
+  { name: 'Cloud DNS', proto: 'REST JSON · zones / record sets', category: 'networking', url: 'https://cloud.google.com/dns/docs', since: '0.15.0', docs: 'cloud-dns' },
+  { name: 'Bigtable', proto: 'gRPC', category: 'database', url: 'https://cloud.google.com/bigtable/docs', since: '0.17.0', docs: 'bigtable' },
+  { name: 'Cloud FTP', proto: 'REST JSON · control plane', category: 'storage', url: 'https://docs.cloud.google.com/cloud-ftp/overview', since: '0.17.0', docs: 'cloud-ftp' },
+  { name: 'Artifact Registry', proto: 'REST JSON · Docker registry', category: 'containers', docker: 'default', url: 'https://cloud.google.com/artifact-registry/docs', since: '0.17.0', docs: 'artifact-registry' },
+  { name: 'Service Networking', proto: 'REST JSON · LRO', category: 'networking', url: 'https://cloud.google.com/service-infrastructure/docs/service-networking/getting-started', since: '0.17.0', docs: 'service-networking' },
 ];
 
 export const OCI_SERVICES: CloudService[] = [
@@ -307,6 +313,9 @@ for (const [label, list, expected] of [
 for (const s of [...AWS_SERVICES, ...AZURE_SERVICES, ...GCP_SERVICES, ...OCI_SERVICES]) {
   if (s.since !== 'main' && !/^\d+\.\d+\.\d+$/.test(s.since)) {
     throw new Error(`Service "${s.name}" has since: '${s.since}'. Use a release tag like '2.3.0' or 'main'.`);
+  }
+  if (s.docs !== undefined && !/^[a-z0-9-]+(#[a-z0-9-]+)?$/.test(s.docs)) {
+    throw new Error(`Service "${s.name}" has docs: '${s.docs}'. Use the page name under services/, like 'bigtable' or 'iam#oauth-token-exchange'.`);
   }
 }
 
